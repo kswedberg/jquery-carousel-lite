@@ -1,6 +1,6 @@
 (function($) {
   $.jCarouselLite = {
-    version: '1.9.5',
+    version: '1.9.6',
     curr: 0
   };
 

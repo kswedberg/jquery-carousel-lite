@@ -1,5 +1,5 @@
 /*!
- * jCarousel Lite - v1.9.5 - 2026-12-23
+ * jCarousel Lite - v1.9.6 - 2026-12-23
  * http://kswedberg.github.com/jquery-carousel-lite/
  * Copyright (c) 2026 Karl Swedberg
  * based on the original by Ganeshji Marwaha (gmarwaha.com)
@@ -7,7 +7,7 @@
  */
 (function($) {
   $.jCarouselLite = {
-    version: '1.9.5',
+    version: '1.9.6',
     curr: 0
   };
 
