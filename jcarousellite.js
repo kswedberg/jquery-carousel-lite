@@ -1,5 +1,5 @@
 /*!
- * jCarousel Lite - v1.9.5 - 2026-1-24
+ * jCarousel Lite - v1.9.5 - 2026-12-24
  * http://kswedberg.github.com/jquery-carousel-lite/
  * Copyright (c) 2026 Karl Swedberg
  * based on the original by Ganeshji Marwaha (gmarwaha.com)
@@ -451,6 +451,8 @@
       // bind custom events so they can be triggered by user
       div
       .bind('go.jc', function(e, to, settings) {
+        // Prevent go events triggered on nested carousels from bubbling to parent carousels
+        e.stopPropagation();
 
         if (typeof to === 'undefined') {
           to = '+=1';
