@@ -444,6 +444,8 @@
       // bind custom events so they can be triggered by user
       div
       .bind('go.jc', function(e, to, settings) {
+        // Prevent go events triggered on nested carousels from bubbling to parent carousels
+        e.stopPropagation();
 
         if (typeof to === 'undefined') {
           to = '+=1';

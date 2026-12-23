@@ -232,4 +232,47 @@ jQuery(document).ready(function($) {
       start();
     }, 100);
   });
+
+  module('nested carousels', {
+    setup: function() {
+      var slides = '';
+
+      for (var i = 0; i < 5; i++) {
+        slides += '<li class="slide">Slide ' + i + '</li>';
+      }
+
+      this.outer = $(
+        '<div class="slideshow">' +
+          '<ul class="slides">' + slides + '</ul>' +
+          '<div class="subcarousel slideshow">' +
+            '<ul class="slides">' + slides + '</ul>' +
+          '</div>' +
+        '</div>'
+      ).appendTo('#qunit-fixture');
+      this.outer.jCarouselLite({
+        visible: 2,
+        speed: 2
+      });
+      this.subcarousel = this.outer.find('.subcarousel');
+      this.subcarousel.jCarouselLite({
+        visible: 2,
+        speed: 2
+      });
+      this.outerSlides = this.outer.children('.slides');
+      this.childSlides = this.subcarousel.children('.slides');
+    }
+  });
+
+  asyncTest('go event only moves the carousel it is triggered on', function() {
+    var outerSlides = this.outerSlides;
+    var childSlides = this.childSlides;
+
+    this.subcarousel.trigger('go', 1);
+
+    setTimeout(function() {
+      equal(outerSlides.css('left'), '-800px', 'outer carousel stays at its initial position');
+      equal(childSlides.css('left'), '-1200px', 'child carousel moved to index 1');
+      start();
+    }, 250);
+  });
 });
